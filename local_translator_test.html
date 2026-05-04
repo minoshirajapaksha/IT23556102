@@ -1,0 +1,177 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>PixelsSuite - Transliteration</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef3f9;
+            color: #111827;
+        }
+        .navbar {
+            height: 60px;
+            background: white;
+            border-bottom: 1px solid #d8e0ea;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            gap: 28px;
+            font-size: 14px;
+        }
+        .brand {
+            font-size: 18px;
+            font-weight: 700;
+            margin-right: 10px;
+        }
+        .menu {
+            color: #334155;
+        }
+        .main {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 16px;
+        }
+        .card {
+            background: white;
+            width: 390px;
+            min-height: 310px;
+            border: 1px solid #c8d4e3;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
+        }
+        .label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #374151;
+        }
+        textarea {
+            width: 100%;
+            height: 220px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 16px;
+            resize: none;
+            box-sizing: border-box;
+            outline: none;
+            background: white;
+        }
+        .output-box {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        .btn-row {
+            margin-top: 16px;
+            display: flex;
+            gap: 8px;
+        }
+        button {
+            background: #26364d;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            padding: 12px 16px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .clear {
+            background: #1f2937;
+        }
+        .counter {
+            position: absolute;
+            right: 16px;
+            bottom: 10px;
+            color: #7890ad;
+            font-size: 13px;
+        }
+        .textarea-wrap {
+            position: relative;
+        }
+        .footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            height: 48px;
+            background: white;
+            border-top: 1px solid #d8e0ea;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 48px;
+            box-sizing: border-box;
+            font-size: 14px;
+            color: #334155;
+        }
+        .footer-links {
+            display: flex;
+            gap: 28px;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="brand">PixelsSuite</div>
+        <div class="menu">Document Converter ▾</div>
+        <div class="menu">Editor ▾</div>
+        <div class="menu">Resize ▾</div>
+        <div class="menu">Crop ▾</div>
+        <div class="menu">Compress ▾</div>
+        <div class="menu">Image Converter ▾</div>
+        <div class="menu">Transliteration ▾</div>
+        <div class="menu">More ▾</div>
+    </div>
+
+    <div class="main">
+        <div class="card">
+            <div class="label-row">
+                <span>Input (English)</span>
+                <span style="font-size:22px; color:#8494a8;">↶ ↷</span>
+            </div>
+            <div class="textarea-wrap">
+                <textarea id="inputText"></textarea>
+                <div class="counter" id="counter">0/450</div>
+            </div>
+            <div class="btn-row">
+                <button id="transliterateBtn">Transliterate</button>
+                <button class="clear">🗑 Clear</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="label-row">
+                <span>Output (Sinhala)</span>
+            </div>
+            <textarea id="outputText" class="output-box"></textarea>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div>PixelsSuite ©2026</div>
+        <div class="footer-links">
+            <span>About Us</span>
+            <span>Contact</span>
+            <span>Privacy Policy</span>
+            <span>Terms of Service</span>
+            <span>Disclaimer</span>
+        </div>
+    </div>
+
+    <script>
+        const input = document.getElementById("inputText");
+        const output = document.getElementById("outputText");
+        const counter = document.getElementById("counter");
+
+        input.addEventListener("input", function () {
+            counter.innerText = input.value.length + "/450";
+        });
+    </script>
+</body>
+</html>
